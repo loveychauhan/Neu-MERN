@@ -12,10 +12,13 @@ import adminRoutes from "./routes/adminRoutes.js"
 const app = express()
 dotenv.config()
 
+
 // MiddleWare
 app.use(cors())
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
+
+
 
 //Connection 
 connectDb()
@@ -29,7 +32,6 @@ app.use(homeRoutes)
 app.use(cartRoutes)
 app.use(paymentRoutes)
 app.use(adminRoutes)
-
 
 
 // console.log('server')
