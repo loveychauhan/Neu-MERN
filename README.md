@@ -171,17 +171,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 📧 Contact
 Have questions or suggestions? Reach out!
 
-GitHub: @loveychauhan
-Email: lovey.chauhan@example.com 
-LinkedIn: Your LinkedIn Profile 
-
-🙏 Acknowledgments
-
-Inspired by modern e-commerce platforms like Amazon and Shopify.
-Thanks to the open-source community for tools like React, Tailwind CSS, and MongoDB.
-Special shoutout to Graphic Era Deemed to be University for the learning environment!
-<<<<<<< HEAD
-=======
-
->>>>>>> d776a88afedc567600c2fdd0f95c7d9072cc8ff8
 # E-commerce-MERN
