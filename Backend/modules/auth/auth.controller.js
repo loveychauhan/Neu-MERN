@@ -21,3 +21,11 @@ export const login = async (req, res) => {
         data
     })
 }
+
+
+export const logout = (req, res) => {
+    return res.status(200).json({
+        success: true,
+        message: "Logout Successful"
+    })
+}

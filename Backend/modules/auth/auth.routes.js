@@ -4,7 +4,7 @@ import { rateLimit } from 'express-rate-limit'
 
 import validate from '../../middleware/validate.middleware.js'
 import { loginSchema, registerSchema } from './auth.validation.js'
-import { login, register } from './auth.controller.js'
+import { login, logout, register } from './auth.controller.js'
 import authenticate from '../../middleware/authenticate.middleware.js'
 import authorize from '../../middleware/authorize.middleware.js'
 
@@ -39,6 +39,8 @@ const loginLimiter = rateLimit({
 authRoutes.post('/login', loginLimiter, validate(loginSchema), login)
 
 authRoutes.post('/register', registrationLimiter, validate(registerSchema), register)
+
+authRoutes.post('/logout', logout)
 
 authRoutes.get('/test-auth', authenticate, (req, res) => {
     res.json({
