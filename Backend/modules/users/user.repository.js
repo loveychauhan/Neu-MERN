@@ -54,3 +54,33 @@ export const findUserById = async (id) => {
     return result.rows[0] || null
 
 }
+
+export const updateUserById = async (userId, { name, email }) => {
+    const query = `
+
+    UPDATE users 
+    set 
+        name = COALESCE($1, name),
+        email =  COALESCE($2, email),
+        updated_at = NOW()
+    where id = $3
+        AND is_active = TRUE
+
+    RETURNING 
+        id,
+        name,
+        email,
+        role,
+        is_active,
+        created_at,
+        updated_at 
+    `
+
+    const result = await pool.query(query, [
+        name ?? null,
+        email ?? null,
+        userId
+    ])
+
+    return result.rows[0] || null
+}
