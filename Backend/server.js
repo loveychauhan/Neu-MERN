@@ -1,41 +1,31 @@
-import express from "express"
-import dotenv from "dotenv"
-import cors from "cors"
-import connectDb from "./config/db.js"
-import cloudinaryUpload from "./config/cloudinary.js"
-import cartRoutes from "./routes/cartRoutes.js"
-import homeRoutes from "./routes/homeRoutes.js"
-import paymentRoutes from "./routes/paymentRoutes.js"
-import adminRoutes from "./routes/adminRoutes.js"
+import "dotenv/config";
+import app from "./app.js";
+import connectDb from "./config/db.js";
+import cloudinaryUpload from "./config/cloudinary.js";
+import { connectPostgres } from "./config/postgreDb.js";
 
-// config
-const app = express()
-dotenv.config()
+const PORT = process.env.PORT || process.env.port || 8000;
 
+const startServer = async () => {
+    try {
+        // Existing MongoDB connection
+        await connectDb();
 
-// MiddleWare
-app.use(cors())
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
+        // New PostgreSQL connection
+        await connectPostgres();
 
+        // Initialize Cloudinary
+        await cloudinaryUpload();
 
+        // Start HTTP server
+        app.listen(PORT, () => {
+            console.log(`Neu server running on port ${PORT}`);
+        });
 
-//Connection 
-connectDb()
+    } catch (error) {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
+    }
+};
 
-//cloudinary
-cloudinaryUpload()
-
-
-// Routing
-app.use(homeRoutes)
-app.use(cartRoutes)
-app.use(paymentRoutes)
-app.use(adminRoutes)
-
-
-// console.log('server')
-
-// Listening
-app.listen(process.env.port, () => {
-})
+startServer();

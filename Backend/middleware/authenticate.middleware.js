@@ -8,7 +8,7 @@ import { findUserById } from "../modules/users/user.repository.js";
 const authenticate = async (req, res, next) => {
 
     const authHeader = req.headers.authorization;
-
+    
     if (!authHeader?.startsWith("Bearer")) {
         throw new AppErrors(
             "Authentication required",

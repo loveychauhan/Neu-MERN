@@ -9,4 +9,19 @@ const pool = new Pool({
     connectionTimeoutMillis: 5000
 })
 
+
+pool.on("error", (err) => {
+    console.error("PostgreSQL pool error:", err.message)
+})
+
+
+export const connectPostgres = async () => {
+    const result = await pool.query("select current_database() As        database");
+
+    console.log("PostgreSql connected",
+        result.rows[0].database)
+}
+
+
+
 export default pool

@@ -42,6 +42,7 @@ authRoutes.post('/register', registrationLimiter, validate(registerSchema), regi
 
 authRoutes.post('/logout', logout)
 
+
 authRoutes.get('/test-auth', authenticate, (req, res) => {
     res.json({
         success: true,
@@ -49,6 +50,10 @@ authRoutes.get('/test-auth', authenticate, (req, res) => {
         data: req.user
     })
 })
+
+
+
+
 
 authRoutes.get('/test-admin', authenticate, authorize('admin'), (req, res) => {
     res.json({
