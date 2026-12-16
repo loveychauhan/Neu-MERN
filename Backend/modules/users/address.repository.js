@@ -6,7 +6,7 @@ export const createAddress = async (
 ) => {
 
 
-    const query = `  INSERT INTO addresses (
+    const query = ` INSERT INTO addresses (
     user_id,
     recipient_name,
     phone,
@@ -202,3 +202,4 @@ export const deleteAddressById = async (
 
     return result.rows[0] || null
 }
+

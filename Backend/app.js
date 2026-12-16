@@ -13,6 +13,7 @@ import authRoutes from './modules/auth/auth.routes.js';
 import errorHandler from './middleware/error.middleware.js';
 import notFound from './middleware/notFound.middleware.js';
 import userRoutes from './modules/users/user.route.js';
+import categoryRoutes from './modules/category/category.routes.js';
 
 const app = express()
 
@@ -39,14 +40,7 @@ app.use(adminRoutes)
 //Postgres routes
 app.use("/api/v1/auth", authRoutes)
 app.use("/api/v1/user", userRoutes)
-app.get("/api/v1/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Neu API is running"
-    });
-
-});
-
+app.use("/api/v1/categories", categoryRoutes)
 
 app.use(notFound);
 app.use(errorHandler);
